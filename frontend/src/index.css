@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Kisan AI Design System
+   Earthy agri-tech: deep forest greens, warm cream surfaces, harvest mustard accent.
+   All colors are HSL.
+*/
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 42 38% 94%;          /* warm cream */
+    --foreground: 145 35% 12%;         /* deep forest */
+
+    --card: 40 45% 97%;                /* paper */
+    --card-foreground: 145 35% 12%;
+
+    --popover: 40 45% 97%;
+    --popover-foreground: 145 35% 12%;
+
+    /* Brand */
+    --primary: 137 50% 22%;            /* deep green #2E7D32-ish, deepened */
+    --primary-foreground: 42 50% 96%;
+
+    --primary-glow: 122 39% 64%;       /* light green #81C784 */
+
+    --secondary: 40 32% 88%;           /* tan */
+    --secondary-foreground: 145 35% 14%;
+
+    --muted: 40 25% 90%;
+    --muted-foreground: 145 12% 32%;
+
+    --accent: 43 96% 47%;              /* harvest mustard #F9A825 */
+    --accent-foreground: 145 40% 10%;
+
+    --destructive: 8 75% 48%;
+    --destructive-foreground: 42 50% 96%;
+
+    --border: 40 22% 82%;
+    --input: 40 22% 82%;
+    --ring: 137 50% 22%;
+
+    --radius: 1rem;
+
+    /* Gradients & effects */
+    --gradient-sun: radial-gradient(ellipse at top, hsl(43 96% 70% / 0.45), transparent 60%);
+    --gradient-field: linear-gradient(180deg, hsl(122 39% 64% / 0.25), hsl(137 50% 22% / 0.05));
+    --gradient-hero: linear-gradient(180deg, hsl(42 38% 94%) 0%, hsl(40 32% 88%) 100%);
+    --shadow-soft: 0 4px 24px -8px hsl(145 35% 12% / 0.12);
+    --shadow-card: 0 8px 40px -16px hsl(137 50% 22% / 0.18);
+    --shadow-glow: 0 0 60px hsl(43 96% 60% / 0.35);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 40 45% 97%;
+    --sidebar-foreground: 145 35% 14%;
+    --sidebar-primary: 137 50% 22%;
+    --sidebar-primary-foreground: 42 50% 96%;
+    --sidebar-accent: 40 32% 88%;
+    --sidebar-accent-foreground: 145 35% 14%;
+    --sidebar-border: 40 22% 82%;
+    --sidebar-ring: 137 50% 22%;
+  }
+
+  .dark {
+    --background: 145 30% 7%;
+    --foreground: 42 38% 92%;
+    --card: 145 28% 10%;
+    --card-foreground: 42 38% 92%;
+    --popover: 145 28% 10%;
+    --popover-foreground: 42 38% 92%;
+    --primary: 122 39% 64%;
+    --primary-foreground: 145 35% 8%;
+    --primary-glow: 122 39% 64%;
+    --secondary: 145 18% 16%;
+    --secondary-foreground: 42 38% 92%;
+    --muted: 145 18% 16%;
+    --muted-foreground: 42 12% 70%;
+    --accent: 43 96% 55%;
+    --accent-foreground: 145 40% 10%;
+    --destructive: 8 75% 48%;
+    --destructive-foreground: 42 50% 96%;
+    --border: 145 18% 18%;
+    --input: 145 18% 18%;
+    --ring: 122 39% 64%;
+    --sidebar-background: 145 30% 7%;
+    --sidebar-foreground: 42 38% 92%;
+    --sidebar-primary: 122 39% 64%;
+    --sidebar-primary-foreground: 145 35% 8%;
+    --sidebar-accent: 145 18% 16%;
+    --sidebar-accent-foreground: 42 38% 92%;
+    --sidebar-border: 145 18% 18%;
+    --sidebar-ring: 122 39% 64%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .bg-sun { background-image: var(--gradient-sun); }
+  .bg-field { background-image: var(--gradient-field); }
+  .bg-hero { background-image: var(--gradient-hero); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: all 0.5s var(--transition-smooth); }
+  .grain-texture {
+    background-image: radial-gradient(hsl(145 35% 12% / 0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-sway { animation: sway 4s ease-in-out infinite; transform-origin: bottom center; }
+.animate-fade-up { animation: fade-up 0.8s var(--transition-smooth) both; }
